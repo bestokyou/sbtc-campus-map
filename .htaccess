@@ -1,0 +1,8 @@
+# แผนผังวิทยาลัย — ให้เบราว์เซอร์ตรวจไฟล์หน้าเว็บและข้อมูลใหม่ทุกครั้ง
+# (อัปโหลด locations.json / index.html ใหม่แล้วผู้ชมเห็นทันที ไม่ติดแคชเก่า)
+# ส่วน CSS/JS ใช้ ?v=เลขเวอร์ชัน ใน index.html แทน — แก้ไฟล์แล้วให้เปลี่ยนเลขนั้น
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

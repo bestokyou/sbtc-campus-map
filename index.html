@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แผนผังวิทยาลัยเทคนิคสิงห์บุรี</title>
+<meta name="description" content="แผนผังวิทยาลัยเทคนิคสิงห์บุรีแบบโต้ตอบ ค้นหาอาคาร แผนกวิชา หน่วยงาน และห้องต่าง ๆ พร้อมเส้นทางเดินภายในวิทยาลัย">
+<meta name="theme-color" content="#b0175e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b0175e'/%3E%3Cpath d='M16 26s-7-6-7-11.2a7 7 0 0 1 14 0C23 20 16 26 16 26z' fill='%23fff'/%3E%3Ccircle cx='16' cy='14.6' r='2.6' fill='%23b0175e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="core/map.css?v=1.5.3">
+<link rel="stylesheet" href="campus.css?v=1.5.3">
+</head>
+<body>
+<div class="app" id="app" data-view="idle" data-sheet="peek">
+  <a class="skip-link" href="#viewList">ข้ามไปยังรายการสถานที่</a>
+
+  <!-- แถบบนลอยเหนือแผนผัง: โลโก้ + ค้นหา + ปุ่มรายการทั้งหมด -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <a class="brand-mark" id="homeLink" href="/" title="กลับหน้าเว็บไซต์วิทยาลัย" aria-label="กลับหน้าเว็บไซต์วิทยาลัย"><i data-icon="map"></i></a>
+      <div class="brand-text">
+        <h1 id="appTitle">แผนผังวิทยาลัยเทคนิคสิงห์บุรี</h1>
+        <p id="appSubtitle">ค้นหาอาคาร แผนกวิชา และหน่วยงานภายในวิทยาลัย</p>
+      </div>
+    </div>
+    <div class="search" role="search">
+      <a class="search-home" href="/" id="homeLinkMobile" aria-label="กลับหน้าเว็บไซต์วิทยาลัย"><i data-icon="map"></i></a>
+      <i data-icon="search" class="search-ico"></i>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+             placeholder="ค้นหาอาคาร แผนกวิชา หน่วยงาน หรือห้อง"
+             role="combobox" aria-expanded="false" aria-controls="viewList" aria-autocomplete="list" aria-label="ค้นหาสถานที่">
+      <button class="search-clear" id="qClear" type="button" hidden aria-label="ล้างคำค้น"><i data-icon="x"></i></button>
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <button class="browse-btn" id="browseBtn" type="button" title="สถานที่ทั้งหมดและข้อมูลวิทยาลัย" aria-label="สถานที่ทั้งหมดและข้อมูลวิทยาลัย">
+      <i data-icon="layers"></i><span>สถานที่ทั้งหมด</span>
+    </button>
+  </header>
+
+  <!-- การ์ดลอย (เดสก์ท็อป: ด้านขวา / มือถือ: ด้านล่าง ลากขยายได้) — ซ่อนเมื่อ data-view="idle" -->
+  <aside class="sheet" id="sheet" aria-label="รายการและข้อมูลสถานที่">
+    <div class="sheet-handle" id="sheetHandle" role="button" tabindex="0" aria-label="ขยายหรือย่อแผงข้อมูล"><span></span></div>
+    <div class="sheet-scroll" id="sheetScroll">
+      <section class="view" id="viewList" aria-live="polite"></section>
+      <section class="view" id="viewDetail" hidden></section>
+      <section class="view" id="viewRoute" hidden></section>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div id="map" class="map" role="application"
+         aria-label="แผนผังวิทยาลัย — ลากเพื่อเลื่อน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม (คีย์บอร์ด: ลูกศร, + −, 0)"></div>
+    <div class="map-controls" role="group" aria-label="ควบคุมแผนผัง">
+      <button type="button" id="zoomIn" title="ขยาย (+)" aria-label="ขยาย"><i data-icon="plus"></i></button>
+      <button type="button" id="zoomOut" title="ย่อ (−)" aria-label="ย่อ"><i data-icon="minus"></i></button>
+      <button type="button" id="zoomFit" title="ดูทั้งแผนผัง (0)" aria-label="ดูทั้งแผนผัง"><i data-icon="fit"></i></button>
+      <button type="button" id="labelsToggle" title="แสดงชื่ออาคารทั้งหมด (L)" aria-label="แสดงชื่ออาคารทั้งหมด" aria-pressed="false"><i data-icon="tag"></i></button>
+    </div>
+    <div class="map-status" id="mapStatus" role="status">
+      <span class="spinner" aria-hidden="true"></span><span id="mapStatusText">กำลังโหลดแผนผัง…</span>
+    </div>
+    <!-- แถบหมวดลอยด้านล่าง -->
+    <nav class="dock" id="dock" aria-label="กรองตามประเภทสถานที่">
+      <div class="chips" id="chips" role="toolbar" aria-label="กรองตามประเภทสถานที่"></div>
+    </nav>
+    <div class="preview-bar" id="previewBar" hidden>
+      <i data-icon="eye"></i> โหมดดูตัวอย่าง — แสดงข้อมูลร่างจากหน้าแก้ไขที่ยังไม่ได้อัปโหลดขึ้นเว็บ
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<noscript><p class="noscript">หน้านี้ต้องเปิดใช้งาน JavaScript</p></noscript>
+<script src="core/icons.js?v=1.5.3"></script>
+<script src="core/data.js?v=1.5.3"></script>
+<script src="core/map-view.js?v=1.5.3"></script>
+<script src="campus.js?v=1.5.3"></script>
+</body>
+</html>

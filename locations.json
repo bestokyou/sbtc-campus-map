@@ -1,0 +1,1206 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "แผนผังวิทยาลัยเทคนิคสิงห์บุรี",
+    "subtitle": "ค้นหาอาคาร แผนกวิชา และหน่วยงานภายในวิทยาลัย",
+    "updated": "2026-11-12",
+    "notice": "ข้อมูลตัวอย่าง: ชื่อและหมายเลขอาคารอ้างอิงจากแผนผังวิทยาลัย ส่วนหน่วยงาน ชั้น ห้อง และรายละเอียดยังเป็นข้อมูลสมมติ ต้องตรวจสอบก่อนเผยแพร่",
+    "map": {
+      "src": "images/sbtc-map-4096.webp",
+      "widthMeters": null
+    },
+    "campus": {
+      "name": "วิทยาลัยเทคนิคสิงห์บุรี",
+      "address": "4 ถนนวิไลจิตต์ ตำบลบางพุทรา อำเภอเมืองสิงห์บุรี สิงห์บุรี 16000",
+      "phone": "098-872-9117",
+      "website": "/",
+      "geo": {
+        "lat": 14.87788,
+        "lng": 100.4051
+      }
+    },
+    "theme": {
+      "brand": "#b0175e"
+    },
+    "routeStart": "gate-side",
+    "popular": [
+      "office-registration",
+      "office-finance",
+      "canteen",
+      "library",
+      "wc-18a",
+      "parking-19a"
+    ]
+  },
+  "categories": [
+    {
+      "id": "building",
+      "label": "อาคาร",
+      "icon": "building",
+      "color": "#2b4a8b",
+      "marker": "pin"
+    },
+    {
+      "id": "department",
+      "label": "แผนกวิชา",
+      "icon": "graduation",
+      "color": "#5b3f9e",
+      "marker": "pin"
+    },
+    {
+      "id": "workshop",
+      "label": "อาคารปฏิบัติการ",
+      "icon": "wrench",
+      "color": "#0e7490",
+      "marker": "pin"
+    },
+    {
+      "id": "office",
+      "label": "สำนักงาน/หน่วยงาน",
+      "icon": "briefcase",
+      "color": "#b0175e",
+      "marker": "pin"
+    },
+    {
+      "id": "meeting",
+      "label": "ห้องประชุม",
+      "icon": "presentation",
+      "color": "#a1461f",
+      "marker": "pin"
+    },
+    {
+      "id": "food",
+      "label": "อาหาร/ร้านค้า",
+      "icon": "utensils",
+      "color": "#b7791f",
+      "marker": "dot"
+    },
+    {
+      "id": "sports",
+      "label": "กีฬา/ลานกิจกรรม",
+      "icon": "trophy",
+      "color": "#3b7d4a",
+      "marker": "pin"
+    },
+    {
+      "id": "restroom",
+      "label": "ห้องน้ำ",
+      "icon": "restroom",
+      "color": "#2f78b7",
+      "marker": "dot"
+    },
+    {
+      "id": "parking",
+      "label": "ที่จอดรถ",
+      "icon": "parking",
+      "color": "#52607a",
+      "marker": "dot"
+    },
+    {
+      "id": "garden",
+      "label": "สวน/พักผ่อน",
+      "icon": "tree",
+      "color": "#4f8a3f",
+      "marker": "dot"
+    },
+    {
+      "id": "housing",
+      "label": "บ้านพักบุคลากร",
+      "icon": "home",
+      "color": "#7a6a55",
+      "marker": "dot"
+    },
+    {
+      "id": "facility",
+      "label": "จุดบริการอื่น ๆ",
+      "icon": "info",
+      "color": "#64748b",
+      "marker": "dot"
+    }
+  ],
+  "locations": [
+    {
+      "id": "bldg-01",
+      "name": "อาคาร 1",
+      "type": "building",
+      "number": "1",
+      "position": {
+        "x": 74.61,
+        "y": 19.79
+      },
+      "floors": 3,
+      "description": "อาคารด้านหน้าวิทยาลัย ติดทางเข้าหลัก เป็นที่ตั้งของสำนักงานและหน่วยงานให้บริการนักเรียน นักศึกษา และผู้ปกครอง",
+      "accessibility": "ทางลาดด้านหน้าอาคาร",
+      "image": "images/2524.jpg",
+      "keywords": [
+        "อาคารอำนวยการ",
+        "ตึก 1",
+        "ตึกหน้า"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-02",
+      "name": "อาคาร 2",
+      "type": "building",
+      "number": "2",
+      "position": {
+        "x": 81.25,
+        "y": 44.81
+      },
+      "floors": 3,
+      "shape": [
+        "b02"
+      ],
+      "description": "อาคารเรียนด้านทิศใต้ของลานอเนกประสงค์",
+      "keywords": [
+        "ตึก 2"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-03",
+      "name": "อาคาร 3",
+      "type": "building",
+      "number": "3",
+      "position": {
+        "x": 67.75,
+        "y": 26.42
+      },
+      "floors": 3,
+      "shape": [
+        "b03"
+      ],
+      "description": "อาคารเรียนและห้องปฏิบัติการด้านไฟฟ้าและอิเล็กทรอนิกส์",
+      "image": "images/2581.jpg",
+      "keywords": [
+        "ตึก 3"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-04",
+      "name": "อาคาร 50 ปี",
+      "type": "building",
+      "number": "4",
+      "position": {
+        "x": 70.94,
+        "y": 36.18
+      },
+      "floors": 4,
+      "shape": [
+        "b04"
+      ],
+      "description": "อาคารเฉลิมฉลองครบรอบ 50 ปี วิทยาลัยเทคนิคสิงห์บุรี ติดลานอเนกประสงค์",
+      "image": "images/unnamed.webp",
+      "keywords": [
+        "อาคารเฉลิมฉลอง 50 ปี",
+        "ตึก 50 ปี",
+        "ตึก 4"
+      ],
+      "sample": true
+    },
+    {
+      "id": "dept-machine",
+      "name": "แผนกวิชาช่างกลโรงงาน",
+      "type": "department",
+      "number": "5",
+      "icon": "cog",
+      "position": {
+        "x": 61.61,
+        "y": 32.74
+      },
+      "shape": [
+        "b05a",
+        "b05b"
+      ],
+      "description": "โรงฝึกงานและห้องเรียนแผนกวิชาช่างกลโรงงาน ประกอบด้วยอาคาร 2 หลัง",
+      "image": "images/workshop-05.svg",
+      "keywords": [
+        "ช่างกล",
+        "เครื่องมือกล",
+        "กลึง",
+        "CNC"
+      ],
+      "sample": true
+    },
+    {
+      "id": "dept-construction",
+      "name": "แผนกวิชาช่างก่อสร้าง",
+      "type": "department",
+      "number": "6",
+      "icon": "hardhat",
+      "position": {
+        "x": 68.75,
+        "y": 49.06
+      },
+      "shape": [
+        "b06a",
+        "b06b"
+      ],
+      "description": "โรงฝึกงานแผนกวิชาช่างก่อสร้าง",
+      "keywords": [
+        "ก่อสร้าง",
+        "โยธา"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-07",
+      "name": "อาคารฝึกงาน 4 ชั้น (ใหม่)",
+      "type": "workshop",
+      "number": "7",
+      "position": {
+        "x": 55.5,
+        "y": 50
+      },
+      "floors": 4,
+      "shape": [
+        "b07a",
+        "b07b"
+      ],
+      "description": "อาคารฝึกงานหลังใหม่ สูง 4 ชั้น",
+      "keywords": [
+        "อาคารใหม่",
+        "ตึกใหม่",
+        "อาคารฝึกงาน"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-08",
+      "name": "อาคารปฏิบัติการ 4 ชั้น",
+      "type": "workshop",
+      "number": "8",
+      "position": {
+        "x": 51.34,
+        "y": 33.69
+      },
+      "floors": 4,
+      "shape": [
+        "b08"
+      ],
+      "description": "อาคารห้องปฏิบัติการ 4 ชั้น",
+      "image": "images/building-08.svg",
+      "sample": true
+    },
+    {
+      "id": "bldg-09",
+      "name": "อาคารปฏิบัติการช่างยนต์",
+      "type": "workshop",
+      "number": "9",
+      "icon": "car",
+      "position": {
+        "x": 49.25,
+        "y": 29.72
+      },
+      "shape": [
+        "b09"
+      ],
+      "description": "โรงฝึกงานและห้องปฏิบัติการด้านยานยนต์",
+      "keywords": [
+        "โรงงานช่างยนต์"
+      ],
+      "sample": true
+    },
+    {
+      "id": "dept-maintenance",
+      "name": "แผนกวิชาช่างซ่อมบำรุง",
+      "type": "department",
+      "number": "10",
+      "icon": "wrench",
+      "position": {
+        "x": 35.52,
+        "y": 40.09
+      },
+      "shape": [
+        "b10"
+      ],
+      "description": "โรงฝึกงานแผนกวิชาช่างซ่อมบำรุง",
+      "keywords": [
+        "ซ่อมบำรุง"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-11",
+      "name": "อาคารวิทยบริการ",
+      "type": "building",
+      "number": "11",
+      "icon": "book",
+      "position": {
+        "x": 46,
+        "y": 41.51
+      },
+      "shape": [
+        "b11"
+      ],
+      "description": "ศูนย์วิทยบริการ ห้องสมุด และสื่อการเรียนรู้",
+      "keywords": [
+        "ศูนย์วิทยบริการ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-12",
+      "name": "อาคารศูนย์บริการรถยนต์",
+      "type": "workshop",
+      "number": "12",
+      "icon": "car",
+      "position": {
+        "x": 32,
+        "y": 62.74
+      },
+      "shape": [
+        "b12"
+      ],
+      "description": "ศูนย์บริการซ่อมบำรุงรถยนต์",
+      "keywords": [
+        "ซ่อมรถ",
+        "ศูนย์ซ่อม"
+      ],
+      "sample": true
+    },
+    {
+      "id": "bldg-13",
+      "name": "อาคารหอประชุม และโรงอาหาร",
+      "type": "building",
+      "number": "13",
+      "position": {
+        "x": 38.5,
+        "y": 46.23
+      },
+      "floors": 2,
+      "shape": [
+        "b13"
+      ],
+      "description": "อาคารขนาดใหญ่ ชั้นล่างเป็นโรงอาหาร ชั้นบนเป็นหอประชุมสำหรับกิจกรรมของวิทยาลัย",
+      "image": "images/building-13.svg",
+      "keywords": [
+        "หอประชุม",
+        "โรงอาหาร"
+      ],
+      "sample": true
+    },
+    {
+      "id": "tower-14",
+      "name": "หอถังประปา ระบบบาดาล",
+      "type": "facility",
+      "number": "14",
+      "icon": "droplet",
+      "position": {
+        "x": 42.35,
+        "y": 35.37
+      },
+      "shape": [
+        "b14",
+        "t14"
+      ],
+      "description": "ระบบประปาบาดาลของวิทยาลัย",
+      "keywords": [
+        "ประปา",
+        "แท็งก์น้ำ",
+        "ถังน้ำ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "store-15",
+      "name": "ห้องเก็บของ",
+      "type": "facility",
+      "number": "15",
+      "icon": "package",
+      "position": {
+        "x": 62.5,
+        "y": 46.23
+      },
+      "shape": [
+        "b15"
+      ],
+      "sample": true
+    },
+    {
+      "id": "room-16",
+      "name": "ห้องพักพนักงานขับรถยนต์",
+      "type": "facility",
+      "number": "16",
+      "icon": "car",
+      "position": {
+        "x": 73.92,
+        "y": 48.08
+      },
+      "shape": [
+        "b16"
+      ],
+      "keywords": [
+        "คนขับรถ",
+        "ยานพาหนะ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "coop-17",
+      "name": "ร้านค้าสหกรณ์",
+      "type": "food",
+      "number": "17",
+      "icon": "bag",
+      "position": {
+        "x": 51.15,
+        "y": 42.48
+      },
+      "shape": [
+        "b17"
+      ],
+      "description": "ร้านค้าสหกรณ์วิทยาลัย จำหน่ายเครื่องเขียน เครื่องแบบ และของใช้จำเป็น",
+      "hours": "จันทร์–ศุกร์ 08:30–16:30 น.",
+      "keywords": [
+        "สหกรณ์",
+        "เครื่องเขียน",
+        "ชุดนักศึกษา",
+        "เครื่องแบบ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "wc-18a",
+      "name": "ห้องน้ำนักศึกษา (ใกล้ห้องเก็บของ)",
+      "type": "restroom",
+      "number": "18",
+      "position": {
+        "x": 60.92,
+        "y": 46.77
+      },
+      "shape": [
+        "b18a"
+      ],
+      "keywords": [
+        "สุขา",
+        "ห้องส้วม",
+        "toilet"
+      ],
+      "sample": true
+    },
+    {
+      "id": "wc-18b",
+      "name": "ห้องน้ำนักศึกษา (ใกล้อาคาร 2)",
+      "type": "restroom",
+      "number": "18",
+      "position": {
+        "x": 76.26,
+        "y": 46.97
+      },
+      "shape": [
+        "b18b"
+      ],
+      "keywords": [
+        "สุขา",
+        "ห้องส้วม",
+        "toilet"
+      ],
+      "sample": true
+    },
+    {
+      "id": "wc-18c",
+      "name": "ห้องน้ำนักศึกษา (ใกล้แผนกช่างก่อสร้าง)",
+      "type": "restroom",
+      "number": "18",
+      "position": {
+        "x": 75.99,
+        "y": 49.83
+      },
+      "shape": [
+        "b18c"
+      ],
+      "keywords": [
+        "สุขา",
+        "ห้องส้วม",
+        "toilet"
+      ],
+      "sample": true
+    },
+    {
+      "id": "parking-19a",
+      "name": "ที่จอดรถยนต์ (ด้านหน้า)",
+      "type": "parking",
+      "number": "19",
+      "position": {
+        "x": 75.68,
+        "y": 25.82
+      },
+      "shape": [
+        "p19a"
+      ],
+      "description": "ที่จอดรถยนต์ใกล้ทางเข้าหลักและอาคาร 1 สะดวกสำหรับผู้มาติดต่อราชการ",
+      "keywords": [
+        "จอดรถ",
+        "ลานจอด",
+        "ผู้มาติดต่อ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "parking-19b",
+      "name": "ที่จอดรถยนต์ (ฝั่งตะวันตก)",
+      "type": "parking",
+      "number": "19",
+      "position": {
+        "x": 28.75,
+        "y": 50.94
+      },
+      "shape": [
+        "p19b",
+        "p19c"
+      ],
+      "keywords": [
+        "จอดรถ",
+        "ลานจอด"
+      ],
+      "sample": true
+    },
+    {
+      "id": "parking-20",
+      "name": "ที่จอดรถจักรยานยนต์นักศึกษา",
+      "type": "parking",
+      "number": "20",
+      "icon": "bike",
+      "position": {
+        "x": 22.75,
+        "y": 47.17
+      },
+      "shape": [
+        "p20"
+      ],
+      "keywords": [
+        "จอดมอเตอร์ไซค์",
+        "มอไซค์",
+        "จักรยานยนต์"
+      ],
+      "sample": true
+    },
+    {
+      "id": "gate-main",
+      "name": "ป้อมยาม · ทางเข้าข้างเขื่ิอน",
+      "type": "facility",
+      "number": "22",
+      "icon": "shield",
+      "position": {
+        "x": 79.83,
+        "y": 17.12
+      },
+      "description": "ประตูทางเข้า-ออกหลักของวิทยาลัย มีเจ้าหน้าที่รักษาความปลอดภัยประจำ",
+      "keywords": [
+        "ประตูหน้า",
+        "ทางเข้า",
+        "ประตูใหญ่",
+        "รปภ.",
+        "ยาม"
+      ],
+      "sample": true
+    },
+    {
+      "id": "gate-side",
+      "name": "ป้อมยาม · ทางเข้าหลัก",
+      "type": "facility",
+      "number": "22",
+      "icon": "shield",
+      "position": {
+        "x": 30.41,
+        "y": 57.37
+      },
+      "keywords": [
+        "ประตูหลัง",
+        "ประตูข้าง",
+        "ทางเข้า",
+        "รปภ.",
+        "ยาม"
+      ],
+      "sample": true
+    },
+    {
+      "id": "court-23",
+      "name": "ลานอเนกประสงค์",
+      "type": "sports",
+      "number": "23",
+      "position": {
+        "x": 78,
+        "y": 33.02
+      },
+      "shape": [
+        "c23"
+      ],
+      "description": "ลานกิจกรรมกลางแจ้ง ใช้เข้าแถวเคารพธงชาติ จัดกิจกรรม และเล่นกีฬา",
+      "image": "images/court-23.svg",
+      "keywords": [
+        "สนามกีฬา",
+        "เข้าแถว",
+        "เคารพธงชาติ",
+        "ลานกิจกรรม"
+      ],
+      "sample": true
+    },
+    {
+      "id": "garden-24b",
+      "name": "สวนหย่อม (กลางวิทยาลัย)",
+      "type": "garden",
+      "number": "24",
+      "position": {
+        "x": 67.6,
+        "y": 41.21
+      },
+      "shape": [
+        "g24c"
+      ],
+      "keywords": [
+        "พื้นที่พักผ่อน",
+        "ที่นั่งพัก"
+      ],
+      "sample": true
+    },
+    {
+      "id": "house-c",
+      "name": "อาคารแฟลตพักครู 4 ชั้น 14 ห้อง",
+      "type": "housing",
+      "number": "C",
+      "position": {
+        "x": 27.25,
+        "y": 33.02
+      },
+      "shape": [
+        "hC"
+      ],
+      "keywords": [
+        "แฟลตครู",
+        "บ้านพัก"
+      ],
+      "sample": true
+    },
+    {
+      "id": "house-b",
+      "name": "บ้านพักครู (หลังเดี่ยว)",
+      "type": "housing",
+      "number": "B",
+      "position": {
+        "x": 24.98,
+        "y": 40.38
+      },
+      "shape": [
+        "hB1",
+        "hB2",
+        "hB3",
+        "hB4"
+      ],
+      "keywords": [
+        "บ้านพัก"
+      ],
+      "sample": true
+    },
+    {
+      "id": "office-registration",
+      "name": "งานทะเบียน",
+      "type": "office",
+      "within": "bldg-01",
+      "floor": "1",
+      "description": "ลงทะเบียนเรียน ขอใบรับรองการเป็นนักเรียน นักศึกษา ใบแสดงผลการเรียน และแก้ไขข้อมูลทะเบียนประวัติ",
+      "department": "ฝ่ายบริหารทรัพยากร",
+      "hours": "จันทร์–ศุกร์ 08:30–16:30 น.",
+      "keywords": [
+        "ทะเบียน",
+        "ลงทะเบียน",
+        "ใบรับรอง",
+        "ใบแสดงผลการเรียน",
+        "รบ.",
+        "transcript"
+      ],
+      "sample": true
+    },
+    {
+      "id": "office-finance",
+      "name": "งานการเงิน",
+      "type": "office",
+      "within": "bldg-01",
+      "floor": "1",
+      "description": "รับชำระค่าบำรุงการศึกษาและค่าธรรมเนียมต่าง ๆ",
+      "department": "ฝ่ายบริหารทรัพยากร",
+      "hours": "จันทร์–ศุกร์ 08:30–16:30 น.",
+      "keywords": [
+        "ชำระเงิน",
+        "ค่าเทอม",
+        "ค่าบำรุงการศึกษา",
+        "จ่ายเงิน"
+      ],
+      "sample": true
+    },
+    {
+      "id": "meeting-50",
+      "name": "ห้องประชุมอาคาร 50 ปี",
+      "type": "meeting",
+      "within": "bldg-04",
+      "floor": "1",
+      "keywords": [
+        "ประชุม",
+        "ห้องประชุมใหญ่"
+      ],
+      "sample": true
+    },
+    {
+      "id": "lab-computer",
+      "name": "ห้องปฏิบัติการคอมพิวเตอร์",
+      "type": "workshop",
+      "icon": "cpu",
+      "within": "bldg-08",
+      "floor": "2",
+      "keywords": [
+        "ห้องคอม",
+        "คอมพิวเตอร์"
+      ],
+      "sample": true
+    },
+    {
+      "id": "dept-auto",
+      "name": "แผนกวิชาช่างยนต์",
+      "type": "department",
+      "icon": "car",
+      "within": "bldg-09",
+      "floor": "1",
+      "description": "แผนกวิชาช่างยนต์ งานยานยนต์และเครื่องยนต์",
+      "keywords": [
+        "ช่างยนต์",
+        "ยานยนต์",
+        "รถยนต์"
+      ],
+      "sample": true
+    },
+    {
+      "id": "library",
+      "name": "ห้องสมุด",
+      "type": "facility",
+      "icon": "book",
+      "within": "bldg-11",
+      "floor": "1–2",
+      "description": "ห้องสมุดและมุมค้นคว้า มีอินเทอร์เน็ตสำหรับนักเรียน นักศึกษา",
+      "hours": "จันทร์–ศุกร์ 08:30–16:30 น.",
+      "keywords": [
+        "ยืมหนังสือ",
+        "อ่านหนังสือ",
+        "library",
+        "ห้องสมุด"
+      ],
+      "sample": true
+    },
+    {
+      "id": "canteen",
+      "name": "โรงอาหาร",
+      "type": "food",
+      "within": "bldg-13",
+      "floor": "1",
+      "description": "โรงอาหารของวิทยาลัย เปิดให้บริการช่วงเช้าถึงบ่าย",
+      "keywords": [
+        "อาหาร",
+        "กินข้าว",
+        "ข้าว",
+        "canteen",
+        "ร้านอาหาร"
+      ],
+      "sample": true
+    },
+    {
+      "id": "hall",
+      "name": "หอประชุม",
+      "type": "meeting",
+      "within": "bldg-13",
+      "floor": "2",
+      "description": "หอประชุมสำหรับกิจกรรมใหญ่ของวิทยาลัย",
+      "keywords": [
+        "หอประชุมใหญ่",
+        "ปฐมนิเทศ"
+      ],
+      "sample": true
+    },
+    {
+      "id": "building-01",
+      "name": "แผนกวิชาช่างไฟฟ้ากำลัง",
+      "type": "department",
+      "icon": "zap",
+      "position": {
+        "x": 54.07,
+        "y": 39.03
+      }
+    },
+    {
+      "id": "office-01",
+      "name": "แผนกเทคโนโลยีสารสนเทศ",
+      "type": "office",
+      "within": "bldg-01"
+    },
+    {
+      "id": "office-02",
+      "name": "แผนกเทคนิคคอมพิวเตอร์",
+      "type": "office",
+      "within": "bldg-01"
+    },
+    {
+      "id": "office-03",
+      "name": "งานประชาสัมพันธ์",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-04",
+      "name": "สำนักงานอาชีวศึกษาจังหวัด",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-05",
+      "name": "งานอาจารย์ที่ปรึกษา",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-06",
+      "name": "งานแนะแนวและสวัสดิการการศึกษา",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-07",
+      "name": "งานปกครอง",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-08",
+      "name": "งานกิจกรรม",
+      "type": "office",
+      "within": "bldg-03"
+    },
+    {
+      "id": "office-09",
+      "name": "งานการเงิน",
+      "type": "office",
+      "within": "bldg-03",
+      "floor": "2"
+    },
+    {
+      "id": "office-10",
+      "name": "งานพัสดุ",
+      "type": "office",
+      "within": "bldg-03",
+      "floor": "2"
+    },
+    {
+      "id": "office-11",
+      "name": "งานบุคลากร",
+      "type": "office",
+      "within": "bldg-03",
+      "floor": "2"
+    },
+    {
+      "id": "office-12",
+      "name": "แผนกสามัญสัมพันธ์",
+      "type": "office",
+      "within": "bldg-04"
+    },
+    {
+      "id": "office-13",
+      "name": "ห้องผู้อำนวยการ",
+      "type": "office",
+      "icon": "star",
+      "within": "bldg-04"
+    },
+    {
+      "id": "office-14",
+      "name": "ห้องพยาบาล",
+      "type": "office",
+      "icon": "heart",
+      "within": "bldg-02"
+    },
+    {
+      "id": "building-02",
+      "name": "ร้านกาแฟ",
+      "type": "food",
+      "position": {
+        "x": 72.39,
+        "y": 29.15
+      }
+    },
+    {
+      "id": "office-15",
+      "name": "แผนกวิชาช่างกลโรงงาน",
+      "type": "department",
+      "icon": "cog",
+      "within": "bldg-07"
+    },
+    {
+      "id": "office-16",
+      "name": "แผนกวิชาช่างไฟฟ้ากำลัง(ตึกใหม่)",
+      "type": "office",
+      "icon": "zap",
+      "within": "bldg-07"
+    },
+    {
+      "id": "building-03",
+      "name": "ป้ายชื่อวิทยาลัย",
+      "type": "facility",
+      "icon": "map-pin",
+      "position": {
+        "x": 29.42,
+        "y": 54.7
+      }
+    }
+  ],
+  "paths": {
+    "nodes": [
+      {
+        "id": "n01",
+        "x": 27.82,
+        "y": 62.7
+      },
+      {
+        "id": "n02",
+        "x": 33.21,
+        "y": 57.52
+      },
+      {
+        "id": "n03",
+        "x": 39.13,
+        "y": 54.87
+      },
+      {
+        "id": "n04",
+        "x": 42.38,
+        "y": 52.66
+      },
+      {
+        "id": "n05",
+        "x": 50.73,
+        "y": 47.78
+      },
+      {
+        "id": "n06",
+        "x": 58.42,
+        "y": 41.26
+      },
+      {
+        "id": "n07",
+        "x": 63.33,
+        "y": 36.84
+      },
+      {
+        "id": "n08",
+        "x": 66.84,
+        "y": 34.2
+      },
+      {
+        "id": "n09",
+        "x": 70.53,
+        "y": 30.58
+      },
+      {
+        "id": "n10",
+        "x": 77.94,
+        "y": 21.95
+      },
+      {
+        "id": "n11",
+        "x": 80.48,
+        "y": 19.84
+      },
+      {
+        "id": "n12",
+        "x": 73.18,
+        "y": 36.89
+      },
+      {
+        "id": "n13",
+        "x": 75.67,
+        "y": 43.84
+      },
+      {
+        "id": "n14",
+        "x": 26.65,
+        "y": 44.83
+      },
+      {
+        "id": "n15",
+        "x": 26.96,
+        "y": 40.15
+      },
+      {
+        "id": "n16",
+        "x": 49.22,
+        "y": 42.12
+      },
+      {
+        "id": "n17",
+        "x": 71.94,
+        "y": 27.44
+      },
+      {
+        "id": "n18",
+        "x": 56.11,
+        "y": 35.76
+      },
+      {
+        "id": "n19",
+        "x": 60.07,
+        "y": 43.15
+      },
+      {
+        "id": "n20",
+        "x": 61.22,
+        "y": 42.72
+      },
+      {
+        "id": "n21",
+        "x": 62.5,
+        "y": 44.01
+      },
+      {
+        "id": "n22",
+        "x": 63.48,
+        "y": 43.76
+      },
+      {
+        "id": "n23",
+        "x": 64.68,
+        "y": 45.72
+      },
+      {
+        "id": "n24",
+        "x": 66.02,
+        "y": 44.75
+      },
+      {
+        "id": "n25",
+        "x": 41.36,
+        "y": 49.99
+      },
+      {
+        "id": "n26",
+        "x": 53.07,
+        "y": 48.1
+      },
+      {
+        "id": "n27",
+        "x": 74.74,
+        "y": 45.67
+      },
+      {
+        "id": "n28",
+        "x": 79.38,
+        "y": 41.68
+      }
+    ],
+    "edges": [
+      [
+        "n01",
+        "n02"
+      ],
+      [
+        "n02",
+        "n03"
+      ],
+      [
+        "n03",
+        "n04"
+      ],
+      [
+        "n04",
+        "n05"
+      ],
+      [
+        "n05",
+        "n06"
+      ],
+      [
+        "n06",
+        "n07"
+      ],
+      [
+        "n07",
+        "n08"
+      ],
+      [
+        "n08",
+        "n09"
+      ],
+      [
+        "n09",
+        "n17"
+      ],
+      [
+        "n17",
+        "n10"
+      ],
+      [
+        "n10",
+        "n11"
+      ],
+      [
+        "n09",
+        "n12"
+      ],
+      [
+        "n12",
+        "n13"
+      ],
+      [
+        "n02",
+        "n14"
+      ],
+      [
+        "n14",
+        "n15"
+      ],
+      [
+        "n05",
+        "n16"
+      ],
+      [
+        "n06",
+        "n18"
+      ],
+      [
+        "n06",
+        "n19"
+      ],
+      [
+        "n19",
+        "n20"
+      ],
+      [
+        "n20",
+        "n21"
+      ],
+      [
+        "n21",
+        "n22"
+      ],
+      [
+        "n22",
+        "n23"
+      ],
+      [
+        "n23",
+        "n24"
+      ],
+      [
+        "n04",
+        "n25"
+      ],
+      [
+        "n05",
+        "n26"
+      ],
+      [
+        "n13",
+        "n27"
+      ],
+      [
+        "n13",
+        "n28"
+      ]
+    ]
+  }
+}

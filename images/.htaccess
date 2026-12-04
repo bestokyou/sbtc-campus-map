@@ -1,0 +1,7 @@
+# ภาพในโฟลเดอร์นี้อัปโหลดได้จากหน้าจัดการแผนผัง ("บันทึกขึ้นเว็บ")
+# SVG ถูกล้างสคริปต์ก่อนบันทึกแล้ว — ด่านเสริม: ถ้ามีคนเปิดไฟล์ SVG ตรง ๆ ห้ามรันสคริปต์ใด ๆ
+<IfModule mod_headers.c>
+    <FilesMatch "\.svg$">
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox"
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>จัดการแผนผังวิทยาลัย</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 26s-7-6-7-11.2a7 7 0 0 1 14 0C23 20 16 26 16 26z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../core/map.css?v=1.4.0">
+<link rel="stylesheet" href="admin.css?v=1.4.0">
+</head>
+<body>
+<!-- หมายเหตุ: คลาสใช้ prefix "bo-" (back office) — ห้ามใช้ "ad-" เพราะ ad blocker จะซ่อนทิ้ง -->
+<header class="bo-top">
+  <a class="bo-brand" href="../" title="เปิดหน้าแผนผัง">
+    <span class="bo-mark"><i data-icon="map"></i></span>
+    <span><strong>จัดการแผนผังวิทยาลัย</strong><small>แก้ไขแล้วกด Export เพื่อได้ไฟล์ locations.json ไปอัปโหลดขึ้นเว็บ</small></span>
+  </a>
+  <span class="bo-status" id="status" role="status" aria-live="polite">กำลังโหลด…</span>
+  <div class="bo-actions" role="toolbar" aria-label="เครื่องมือไฟล์">
+    <button type="button" class="bo-icon" id="btnUndo" title="ย้อนกลับ (Ctrl+Z)" aria-label="ย้อนกลับ" disabled><i data-icon="undo"></i></button>
+    <button type="button" class="bo-icon" id="btnRedo" title="ทำซ้ำ (Ctrl+Y)" aria-label="ทำซ้ำ" disabled><i data-icon="redo"></i></button>
+    <span class="bo-sep" aria-hidden="true"></span>
+    <button type="button" class="bo-btn" id="btnImport" title="เปิดไฟล์ locations.json จากเครื่อง (ใช้กู้คืนจาก Backup ได้)"><i data-icon="upload"></i><span>Import</span></button>
+    <button type="button" class="bo-btn" id="btnBackup" title="ดาวน์โหลดสำเนาข้อมูลตอนนี้ พร้อมวันเวลาในชื่อไฟล์"><i data-icon="save"></i><span>Backup</span></button>
+    <button type="button" class="bo-btn" id="btnPreview" title="เปิดหน้าแผนผังด้วยข้อมูลที่กำลังแก้ (ยังไม่ขึ้นเว็บจริง)"><i data-icon="eye"></i><span>ดูตัวอย่าง</span></button>
+    <button type="button" class="bo-btn bo-primary" id="btnExport" title="ดาวน์โหลด locations.json เพื่ออัปโหลดทับไฟล์บนเว็บ"><i data-icon="download"></i><span>Export locations.json</span></button>
+    <!-- แสดงเมื่อเปิดผ่านเว็บ sbtc ที่มีระบบหลังบ้าน (CampusMapController) — โฮสติ้ง static ล้วนจะซ่อนไว้ -->
+    <a class="bo-btn bo-primary" id="btnLogin" href="#" target="_blank" rel="noopener" hidden title="เปิดหน้าเข้าสู่ระบบในแท็บใหม่ — งานที่แก้ในหน้านี้ไม่หาย"><i data-icon="shield"></i><span>เข้าสู่ระบบเพื่อบันทึกขึ้นเว็บ</span></a>
+    <button type="button" class="bo-btn bo-primary" id="btnSave" hidden title="บันทึกขึ้นเว็บทันที (Ctrl+S) — ไม่ต้องอัปโหลดไฟล์เอง"><i data-icon="upload"></i><span>บันทึกขึ้นเว็บ</span></button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+</header>
+
+<div class="bo-draft" id="draftBar" hidden></div>
+
+<div class="bo-body">
+  <aside class="bo-side">
+    <nav class="bo-tabs" role="tablist" aria-label="ส่วนที่จะแก้ไข">
+      <button type="button" role="tab" data-tab="places" aria-selected="true"><i data-icon="map-pin"></i>สถานที่</button>
+      <button type="button" role="tab" data-tab="categories" aria-selected="false"><i data-icon="tag"></i>ประเภท</button>
+      <button type="button" role="tab" data-tab="paths" aria-selected="false"><i data-icon="route"></i>ทางเดิน</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false"><i data-icon="settings"></i>ตั้งค่า</button>
+      <button type="button" role="tab" data-tab="check" aria-selected="false"><i data-icon="check"></i>ตรวจ<span class="bo-badge" id="issueCount" hidden></span></button>
+    </nav>
+    <div class="bo-panel" id="panel" role="tabpanel"></div>
+  </aside>
+
+  <main class="bo-map">
+    <div id="map" class="bo-mapview" aria-label="แผนผัง — ลากหมุดเพื่อย้ายตำแหน่ง"></div>
+    <div class="bo-hint" id="hint" hidden></div>
+    <div class="bo-maptools">
+      <button type="button" class="bo-btn bo-sm" id="btnMap" title="เปลี่ยนแผนผังเป็นภาพ PNG / JPG / SVG จากเครื่อง — หมุดและข้อมูลอื่นยังอยู่ครบ"><i data-icon="map"></i><span>นำเข้าภาพแผนผัง</span></button>
+      <input type="file" id="mapFile" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+      <label title="ซ้อนภาพผังต้นฉบับ เพื่อวางหมุดให้ตรงตำแหน่งจริง">
+        <i data-icon="image"></i><span>ภาพผังต้นฉบับ</span>
+        <input type="range" id="refOpacity" min="0" max="100" value="0" step="5" aria-label="ความเข้มภาพผังต้นฉบับ">
+      </label>
+    </div>
+    <div class="bo-zoom" role="group" aria-label="ซูม">
+      <button type="button" id="zoomIn" aria-label="ขยาย"><i data-icon="plus"></i></button>
+      <button type="button" id="zoomOut" aria-label="ย่อ"><i data-icon="minus"></i></button>
+      <button type="button" id="zoomFit" aria-label="ดูทั้งแผนผัง"><i data-icon="fit"></i></button>
+    </div>
+  </main>
+</div>
+
+<dialog class="bo-dialog" id="dialog"></dialog>
+<div class="bo-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../core/icons.js?v=1.4.0"></script>
+<script src="../core/data.js?v=1.4.0"></script>
+<script src="../core/map-view.js?v=1.4.0"></script>
+<script src="admin.js?v=1.4.0"></script>
+</body>
+</html>

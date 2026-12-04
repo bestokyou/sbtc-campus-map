@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 880" role="img" aria-labelledby="campus-title">
+<title id="campus-title">แผนผังวิทยาลัยเทคนิคสิงห์บุรี</title>
+<defs>
+  <pattern id="m-stalls" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+    <rect width="14" height="14" fill="#e7e9ee"/><line x1="0" y1="0" x2="0" y2="14" stroke="#d3d7df" stroke-width="2"/>
+  </pattern>
+  <pattern id="m-lawn" width="18" height="18" patternUnits="userSpaceOnUse">
+    <rect width="18" height="18" fill="#dcebd6"/><circle cx="4" cy="5" r="1.1" fill="#c8e0c0"/><circle cx="13" cy="12" r="1.1" fill="#c8e0c0"/>
+  </pattern>
+</defs>
+<style>
+  .m-ground{fill:#eceee9}
+  .m-campus{fill:#f8f8f5}
+  .m-boundary{fill:none;stroke:#9aa3b2;stroke-width:2.5;stroke-dasharray:16 7 3 7}
+  .m-road{fill:#d9dde4}
+  .m-road-line{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:18 14;opacity:.9}
+  .m-walk-edge{fill:none;stroke:#e4e6ea;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+  .m-walk{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+  .m-shadow{fill:#1e293b;opacity:.09}
+  .m-bldg{fill:#dde3ec;stroke:#8f9bb1;stroke-width:1.6}
+  .m-new{fill:#e6ebf3;stroke-dasharray:7 4}
+  .m-wc{fill:#d6e5f3;stroke:#86a3c4;stroke-width:1.4}
+  .m-parking{fill:url(#m-stalls);stroke:#b3b9c5;stroke-width:1.2}
+  .m-court{fill:#d9e7f2;stroke:#93b0cc;stroke-width:1.6}
+  .m-court-line{fill:none;stroke:#fff;stroke-width:3;opacity:.85}
+  .m-house{fill:#ece5d6;stroke:#b9aa8a;stroke-width:1.3}
+  .m-garden{fill:url(#m-lawn);stroke:#a9cf9e;stroke-width:1.2}
+  .m-tank{fill:#dce8f5;stroke:#8f9bb1;stroke-width:1.6}
+  .m-tree{fill:#b9d8ae;stroke:#9cc38f;stroke-width:1}
+  .m-private{font:400 20px Sarabun,Tahoma,sans-serif;fill:#a3aab5}
+  .m-roadname{font:500 15px Sarabun,Tahoma,sans-serif;fill:#7b8494;letter-spacing:.6px}
+  .m-gate{font:600 13px Sarabun,Tahoma,sans-serif;fill:#6b7280}
+</style>
+<rect class="m-ground" width="1820" height="880"/>
+<g id="roads">
+<polygon class="m-road" points="50,112 97,100 370,862 323,872"/>
+<polygon class="m-road" points="350,850 1736,624 1736,642 356,868"/>
+<polygon class="m-road" points="958,38 986,32 1112,264 1736,62 1736,90 1088,300 1018,132"/>
+<polygon class="m-road" points="1746,0 1800,0 1800,880 1746,880"/>
+<line class="m-road-line" x1="1773" y1="0" x2="1773" y2="880"/>
+</g>
+<polygon class="m-campus" points="100,185 220,120 250,185 475,45 525,268 1015,125 1088,305 1730,90 1732,668 1232,700 1185,585 870,700 795,495 440,568 455,645 293,685"/>
+<g id="trees" aria-hidden="true">
+<circle class="m-tree" cx="215" cy="210" r="10.3"/>
+<circle class="m-tree" cx="236" cy="262" r="9.6"/>
+<circle class="m-tree" cx="252" cy="320" r="11.6"/>
+<circle class="m-tree" cx="1150" cy="470" r="9.3"/>
+<circle class="m-tree" cx="1250" cy="490" r="11.1"/>
+<circle class="m-tree" cx="1330" cy="470" r="10.5"/>
+<circle class="m-tree" cx="1460" cy="600" r="9.2"/>
+<circle class="m-tree" cx="595" cy="470" r="11.0"/>
+<circle class="m-tree" cx="700" cy="455" r="9.1"/>
+<circle class="m-tree" cx="760" cy="470" r="10.7"/>
+<circle class="m-tree" cx="1110" cy="250" r="9.3"/>
+<circle class="m-tree" cx="1190" cy="235" r="9.4"/>
+<circle class="m-tree" cx="520" cy="300" r="10.7"/>
+<circle class="m-tree" cx="560" cy="290" r="12.3"/>
+<circle class="m-tree" cx="1700" cy="480" r="9.5"/>
+<circle class="m-tree" cx="1700" cy="420" r="9.9"/>
+<circle class="m-tree" cx="1715" cy="360" r="11.5"/>
+<circle class="m-tree" cx="150" cy="215" r="12.8"/>
+</g>
+<g id="walkways" aria-hidden="true"><path class="m-walk-edge" d="M270,582 L440,555 M440,555 L620,522 M620,522 L800,490 M800,490 L875,471 M875,471 L960,452 M960,452 L1090,420 M1090,420 L1150,404 M1150,404 L1330,352 M1330,352 L1465,322 M1465,322 L1600,298 M1600,298 L1728,270 M1090,420 L1082,300 M1082,300 L1072,185 M1090,420 L1100,480 M440,555 L425,470 M425,470 L405,392 M405,392 L560,348 M560,348 L735,300 M735,300 L850,305 M850,305 L862,400 M862,400 L875,471 M270,582 L345,548 M345,548 L330,450 M330,450 L282,300 M282,300 L262,232 M1465,322 L1468,450 M1468,450 L1488,568 M1488,568 L1700,518"/><path class="m-walk" d="M270,582 L440,555 M440,555 L620,522 M620,522 L800,490 M800,490 L875,471 M875,471 L960,452 M960,452 L1090,420 M1090,420 L1150,404 M1150,404 L1330,352 M1330,352 L1465,322 M1465,322 L1600,298 M1600,298 L1728,270 M1090,420 L1082,300 M1082,300 L1072,185 M1090,420 L1100,480 M440,555 L425,470 M425,470 L405,392 M405,392 L560,348 M560,348 L735,300 M735,300 L850,305 M850,305 L862,400 M862,400 L875,471 M270,582 L345,548 M345,548 L330,450 M330,450 L282,300 M282,300 L262,232 M1465,322 L1468,450 M1468,450 L1488,568 M1488,568 L1700,518"/></g>
+<g id="shadows" aria-hidden="true">
+<polygon class="m-shadow" points="1473,200 1670,150 1685,207 1485,259"/>
+<polygon class="m-shadow" points="1510,587 1720,549 1727,607 1517,649"/>
+<polygon class="m-shadow" points="1303,269 1460,227 1471,289 1315,325"/>
+<polygon class="m-shadow" points="1345,369 1417,353 1470,565 1397,582"/>
+<polygon class="m-shadow" points="1100,322 1290,272 1307,342 1120,392"/>
+<polygon class="m-shadow" points="1173,417 1325,379 1335,429 1183,464"/>
+<polygon class="m-shadow" points="1203,545 1357,507 1405,667 1245,699"/>
+<polygon class="m-shadow" points="1130,565 1200,549 1207,589 1138,601"/>
+<polygon class="m-shadow" points="860,575 1080,497 1115,567 880,642"/>
+<polygon class="m-shadow" points="930,379 1067,339 1082,399 945,431"/>
+<polygon class="m-shadow" points="870,257 1055,209 1071,297 893,347"/>
+<polygon class="m-shadow" points="850,202 1025,153 1055,209 870,257"/>
+<polygon class="m-shadow" points="378,315 683,255 695,299 395,375"/>
+<polygon class="m-shadow" points="760,347 840,327 857,403 780,419"/>
+<polygon class="m-shadow" points="290,645 450,615 457,654 300,687"/>
+<polygon class="m-shadow" points="455,412 717,325 747,419 485,504"/>
+<polygon class="m-shadow" points="793,225 821,219 837,295 810,300"/>
+<polygon class="m-shadow" points="1138,519 1190,511 1196,543 1144,551"/>
+<polygon class="m-shadow" points="1385,607 1451,597 1458,651 1395,662"/>
+<polygon class="m-shadow" points="890,409 933,399 945,437 900,447"/>
+<polygon class="m-shadow" points="1103,523 1127,519 1131,547 1107,551"/>
+<polygon class="m-shadow" points="1465,629 1510,621 1515,649 1470,657"/>
+<polygon class="m-shadow" points="1400,659 1455,650 1458,669 1403,677"/>
+<polygon class="m-shadow" points="330,157 465,92 485,147 351,212"/>
+<polygon class="m-shadow" points="290,207 315,202 319,225 294,230"/>
+<polygon class="m-shadow" points="307,239 332,234 336,257 311,262"/>
+<polygon class="m-shadow" points="321,269 346,264 350,287 325,292"/>
+<polygon class="m-shadow" points="1687,119 1723,113 1727,142 1691,148"/>
+</g>
+<g id="shapes">
+  <polygon class="m-bldg" data-shape="b01" points="1468,193 1665,143 1680,200 1480,252"><title>อาคาร 1</title></polygon>
+  <polygon class="m-bldg" data-shape="b02" points="1505,580 1715,542 1722,600 1512,642"><title>อาคาร 2</title></polygon>
+  <polygon class="m-bldg" data-shape="b03" points="1298,262 1455,220 1466,282 1310,318"><title>อาคาร 3</title></polygon>
+  <polygon class="m-bldg" data-shape="b04" points="1340,362 1412,346 1465,558 1392,575"><title>อาคาร 50 ปี</title></polygon>
+  <polygon class="m-bldg" data-shape="b05a" points="1095,315 1285,265 1302,335 1115,385"><title>แผนกวิชาช่างกลโรงงาน</title></polygon>
+  <polygon class="m-bldg" data-shape="b05b" points="1168,410 1320,372 1330,422 1178,457"><title>แผนกวิชาช่างกลโรงงาน</title></polygon>
+  <polygon class="m-bldg" data-shape="b06a" points="1198,538 1352,500 1400,660 1240,692"><title>แผนกวิชาช่างก่อสร้าง</title></polygon>
+  <polygon class="m-bldg" data-shape="b06b" points="1125,558 1195,542 1202,582 1133,594"><title>แผนกวิชาช่างก่อสร้าง</title></polygon>
+  <polygon class="m-bldg m-new" data-shape="b07a" points="855,568 1075,490 1110,560 875,635"><title>อาคารฝึกงาน 4 ชั้น (ใหม่)</title></polygon>
+  <polygon class="m-bldg" data-shape="b07b" points="925,372 1062,332 1077,392 940,424"><title>อาคารฝึกงาน</title></polygon>
+  <polygon class="m-bldg" data-shape="b08" points="865,250 1050,202 1066,290 888,340"><title>อาคารปฏิบัติการ 4 ชั้น</title></polygon>
+  <polygon class="m-bldg" data-shape="b09" points="845,195 1020,146 1050,202 865,250"><title>อาคารปฏิบัติการช่างยนต์</title></polygon>
+  <polygon class="m-bldg" data-shape="b10" points="373,308 678,248 690,292 390,368"><title>แผนกวิชาช่างซ่อมบำรุง</title></polygon>
+  <polygon class="m-bldg" data-shape="b11" points="755,340 835,320 852,396 775,412"><title>อาคารวิทยบริการ</title></polygon>
+  <polygon class="m-bldg" data-shape="b12" points="285,638 445,608 452,647 295,680"><title>อาคารศูนย์บริการรถยนต์</title></polygon>
+  <polygon class="m-bldg" data-shape="b13" points="450,405 712,318 742,412 480,497"><title>อาคารหอประชุม และโรงอาหาร</title></polygon>
+  <polygon class="m-bldg" data-shape="b14" points="788,218 816,212 832,288 805,293"><title>หอถังประปา</title></polygon>
+  <polygon class="m-bldg" data-shape="b15" points="1133,512 1185,504 1191,536 1139,544"><title>ห้องเก็บของ</title></polygon>
+  <polygon class="m-bldg" data-shape="b16" points="1380,600 1446,590 1453,644 1390,655"><title>ห้องพักพนักงานขับรถยนต์</title></polygon>
+  <polygon class="m-bldg" data-shape="b17" points="885,402 928,392 940,430 895,440"><title>ร้านค้าสหกรณ์</title></polygon>
+  <polygon class="m-wc" data-shape="b18a" points="1098,516 1122,512 1126,540 1102,544"><title>ห้องน้ำนักศึกษา</title></polygon>
+  <polygon class="m-wc" data-shape="b18b" points="1460,622 1505,614 1510,642 1465,650"><title>ห้องน้ำนักศึกษา</title></polygon>
+  <polygon class="m-wc" data-shape="b18c" points="1395,652 1450,643 1453,662 1398,670"><title>ห้องน้ำนักศึกษา</title></polygon>
+  <polygon class="m-parking" data-shape="p19a" points="1490,288 1676,248 1682,276 1496,316"><title>ที่จอดรถยนต์</title></polygon>
+  <polygon class="m-parking" data-shape="p19b" points="310,310 330,305 418,525 397,531"><title>ที่จอดรถยนต์</title></polygon>
+  <polygon class="m-parking" data-shape="p19c" points="438,417 453,413 480,495 464,499"><title>ที่จอดรถยนต์</title></polygon>
+  <polygon class="m-parking" data-shape="p20" points="137,193 183,175 325,535 280,545"><title>ที่จอดรถจักรยานยนต์นักศึกษา</title></polygon>
+  <polygon class="m-court" data-shape="c23" points="1470,338 1646,290 1690,470 1512,516"><title>ลานอเนกประสงค์</title></polygon>
+  <polygon class="m-house" data-shape="hC" points="325,150 460,85 480,140 346,205"><title>อาคารแฟลตพักครู</title></polygon>
+  <polygon class="m-house" data-shape="hB1" points="285,200 310,195 314,218 289,223"><title>บ้านพักครู</title></polygon>
+  <polygon class="m-house" data-shape="hB2" points="302,232 327,227 331,250 306,255"><title>บ้านพักครู</title></polygon>
+  <polygon class="m-house" data-shape="hB3" points="316,262 341,257 345,280 320,285"><title>บ้านพักครู</title></polygon>
+  <polygon class="m-house" data-shape="hB4" points="1682,112 1718,106 1722,135 1686,141"><title>บ้านพักครู</title></polygon>
+  <ellipse class="m-garden" data-shape="g24a" cx="310" cy="397" rx="22" ry="60"><title>สวนหย่อม</title></ellipse>
+  <ellipse class="m-garden" data-shape="g24c" cx="1295" cy="468" rx="46" ry="30"><title>สวนหย่อม</title></ellipse>
+  <circle class="m-tank" data-shape="t14" cx="742" cy="262" r="22"><title>หอถังประปา</title></circle>
+</g>
+<g aria-hidden="true" pointer-events="none"><polygon class="m-court-line" points="1492,352 1630,315 1664,456 1528,494"/><line class="m-court-line" x1="1561" y1="333" x2="1596" y2="475"/><circle class="m-court-line" cx="1578" cy="404" r="26"/></g>
+<polygon class="m-boundary" points="100,185 220,120 250,185 475,45 525,268 1015,125 1088,305 1730,90 1732,668 1232,700 1185,585 870,700 795,495 440,568 455,645 293,685" pointer-events="none"/>
+<g id="labels" aria-hidden="true" pointer-events="none">
+  <text class="m-private" x="215" y="72" text-anchor="middle">พื้นที่เอกชน</text>
+  <text class="m-private" x="660" y="160" text-anchor="middle">พื้นที่เอกชน</text>
+  <text class="m-private" x="1380" y="62" text-anchor="middle">พื้นที่เอกชน</text>
+  <text class="m-private" x="640" y="690" text-anchor="middle">พื้นที่เอกชน</text>
+  <text class="m-private" x="1560" y="760" text-anchor="middle">พื้นที่เอกชน</text>
+  <text class="m-roadname" x="1040" y="782" transform="rotate(-9.3 1040 782)">ถนนสายรอง</text>
+  <text class="m-roadname" x="1350" y="155" transform="rotate(-17.6 1350 155)">ถนนสายรอง</text>
+  <text class="m-roadname" x="1780" y="440" transform="rotate(90 1780 440)" text-anchor="middle">ถนนสายหลัก</text>
+  <text class="m-gate" x="1726" y="322" text-anchor="end">ทางเข้าหลัก ▸</text>
+</g>
+</svg>
