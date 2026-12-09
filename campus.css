@@ -328,6 +328,11 @@ a { color: var(--cm-brand); }
 .map-controls button + button { border-left: 1px solid var(--line-2); }
 .map-controls button:hover { background: var(--surface-2); color: var(--ink); }
 .map-controls button[aria-pressed="true"] { background: var(--cm-brand); color: #fff; }
+.map-controls button[hidden] { display: none; }
+/* ปุ่มสลับ 2D / 3D — ตัวอักษรแทนไอคอน */
+.map-controls .view-toggle { width: auto; min-width: 54px; padding: 0 14px; font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+.map-controls .view-toggle.is-busy { cursor: progress; opacity: .65; }
+.app:has(#view3d:not([hidden])) { --ctrl-w: 240px; }     /* มีปุ่ม 3D → แถบหมวดหลบให้กว้างขึ้น */
 .map-status {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; display: flex; align-items: center; gap: 10px;
   padding: 10px 16px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-2); font-size: 14px; color: var(--ink-2);

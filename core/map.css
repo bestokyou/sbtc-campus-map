@@ -47,6 +47,11 @@
 }
 .cm-marker > * { pointer-events: auto; }
 .cm-marker.is-hidden { display: none; }
+.cm-marker.is-offscreen { display: none; }           /* โหมด 3 มิติ: หมุดที่อยู่หลังกล้อง/นอกจอ */
+
+/* โหมด 3 มิติ (core/map-view-3d.js): ท้องฟ้าแทนตารางกระดาษผัง, canvas เต็มกรอบ */
+.cm-viewport-3d { background: linear-gradient(180deg, #c9dcec 0%, #e6edf1 48%, #e3e7df 100%); }
+.cm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
 .cm-pin {
   --c: #475569;

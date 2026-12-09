@@ -32,7 +32,9 @@
     selected: null, stack: [], view: 'idle', sheet: 'peek', routeFrom: '', routeTo: '',
     browse: false                                     // ผู้ใช้เปิดรายการเอง (ค้นหา/ปุ่มสถานที่ทั้งหมด) — ปิดข้อมูลสถานที่แล้วกลับไปที่รายการ
   };
+  const MODE_KEY = 'cm-view-mode';                    // จำว่าผู้ใช้เลือกดูแบบ 2D หรือ 3D
   let mv = null, markers = null;
+  let mv2 = null, mv3 = null, mode = '2d', modeBusy = false;   // mv = มุมมองที่ใช้อยู่ (2 มิติ หรือ 3 มิติ — เมธอดชุดเดียวกัน)
   let declutterRaf = 0, declutterT = 0, declutterScale = 0;   // ต้องประกาศก่อน init() — โหมด preview เรียก init แบบไม่มี await
 
   // ═══════════════════════════════════════ start
@@ -52,7 +54,7 @@
     state.idx = D.createIndex(state.data);
     applyMeta();
 
-    mv = new CM.MapView($('#map'), { padding: mapPadding, onBackgroundClick: onMapClick, onViewChange });
+    mv = mv2 = new CM.MapView($('#map'), { padding: mapPadding, onBackgroundClick: onMapClick, onViewChange });
     markers = mv.layer('markers');
     buildChips();
     renderList();
@@ -72,6 +74,87 @@
     renderMarkers();
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
+    setup3d();
+  }
+
+  // ═══════════════════════════════════════ โหมด 2D / 3D
+  /** มีโมเดล 3 มิติ (meta.map3d) และเบราว์เซอร์รองรับ WebGL → แสดงปุ่มสลับ แล้วเปิดตามที่ผู้ใช้เลือกไว้ครั้งก่อน / ?view=3d */
+  function setup3d() {
+    const m3 = state.data.meta.map3d;
+    const btn = $('#view3d');
+    if (!btn || !m3 || !m3.src || !CM.MapView3D || !CM.MapView3D.supported()) return;
+    btn.hidden = false;
+    btn.addEventListener('click', () => setMode(mode === '3d' ? '2d' : '3d', true));
+    let want = params.get('view');
+    if (want !== '2d' && want !== '3d') try { want = localStorage.getItem(MODE_KEY); } catch (e) { want = null; }
+    if (want === '3d') setMode('3d');
+  }
+
+  async function setMode(next, remember) {
+    if (next === mode || modeBusy) return;
+    const btn = $('#view3d');
+    if (remember) try { localStorage.setItem(MODE_KEY, next); } catch (e) {}
+    if (next === '3d' && !mv3) {
+      modeBusy = true;
+      btn.classList.add('is-busy');
+      els.status.hidden = false;
+      els.status.classList.remove('is-error');
+      els.statusText.textContent = 'กำลังโหลดโมเดล 3 มิติ…';
+      const host = $('#map3d');                    // ซ่อนไว้จนโหลดเสร็จ — ระหว่างนี้ยังใช้แผนผัง 2 มิติได้
+      const m3 = state.data.meta.map3d;
+      const v = new CM.MapView3D(host, {
+        model: m3, padding: mapPadding, onBackgroundClick: onMapClick, onViewChange,
+        onProgress: p => { els.statusText.textContent = `กำลังโหลดโมเดล 3 มิติ… ${Math.round(p * 100)}%`; }
+      });
+      try {
+        await v.load(D.safeUrl(m3.src));
+        mv3 = CM.view3d = v;                         // CM.view3d: ไว้ตรวจจาก console
+      } catch (err) {
+        host.innerHTML = '';
+        els.status.hidden = true;
+        modeBusy = false;
+        btn.classList.remove('is-busy');
+        toast(err.message + ' — แสดงแผนผัง 2 มิติแทน');
+        return;
+      }
+      modeBusy = false;
+      btn.classList.remove('is-busy');
+      els.status.hidden = true;
+    }
+    mode = next;
+    const to = mode === '3d' ? mv3 : mv2;
+    $('#map').hidden = mode === '3d';
+    $('#map3d').hidden = mode !== '3d';
+    if (mv3) mv3.setActive(mode === '3d');
+    if (mode === '2d') mv2._measure();              // ตอนซ่อนอยู่วัดขนาดได้ 0 — วัดใหม่ก่อน fit/flyTo
+    // ย้ายหมุดไปยังมุมมองใหม่ (สร้างหมุดใหม่ทั้งชุด — event และสถานะเลือก/ตัวกรองมาจาก state เหมือนเดิม)
+    if (markers) markers.clear();
+    mv = to;
+    markers = mv.layer('markers');
+    setLabels($('#labelsToggle').getAttribute('aria-pressed') === 'true');
+    renderMarkers();
+    app.dataset.mode = mode;
+    btn.setAttribute('aria-pressed', String(mode === '3d'));
+    btn.querySelector('span').textContent = mode === '3d' ? '2D' : '3D';
+    btn.title = mode === '3d' ? 'กลับไปดูแผนผัง 2 มิติ' : 'ดูโมเดล 3 มิติ (หมุน/เอียงได้)';
+    btn.setAttribute('aria-label', btn.title);
+    // คงสิ่งที่กำลังดูอยู่ไว้
+    if (state.view === 'route') renderRoute();
+    else if (state.selected) {
+      const a = state.idx.anchor(state.idx.get(state.selected));
+      highlightAnchor(a);
+      if (a) mv.flyTo(a.position.x, a.position.y, 2.6);
+    } else {
+      highlightAnchor(null);
+      mv.fitAll(mode === '3d');
+    }
+    if (mode === '3d') toast('โหมด 3 มิติ — ลากเพื่อเลื่อน · คลิกขวาหรือสองนิ้วเพื่อหมุน/เอียง');
+  }
+
+  /** ไฮไลต์อาคารของสถานที่ (2 มิติ: รูปใน SVG ตาม shape · 3 มิติ: อาคารที่หมุดตั้งอยู่) */
+  function highlightAnchor(a) {
+    mv.highlightShapes(a && a.shape);
+    if (mv.highlightAt) mv.highlightAt(a ? a.position : null);
   }
 
   function readPreview() {
@@ -237,7 +320,7 @@
 
   function declutter() {
     if (!markers) return;
-    const vp = $('#map'), zoom = Number(vp.getAttribute('data-zoom')) || 1, bldgMode = vp.hasAttribute('data-labels');
+    const vp = mv.vp, zoom = Number(vp.getAttribute('data-zoom')) || 1, bldgMode = vp.hasAttribute('data-labels');
     const shown = [], boxes = [];
     markers.items.forEach((it, id) => {
       const el = it.el, cl = el.classList;
@@ -267,6 +350,7 @@
   }
 
   function onMapClick(e) {
+    if (e.pin && state.idx.get(e.pin)) return select(e.pin);   // 3 มิติ: คลิกโดนอาคารที่มีหมุด
     if (e.shape) {
       const loc = state.data.locations.find(l => Array.isArray(l.shape) && l.shape.includes(e.shape) && l.position);
       if (loc) return select(loc.id);
@@ -417,7 +501,7 @@
     renderDetail(loc);
     showView('detail');
     const a = state.idx.anchor(loc);
-    mv.highlightShapes(a && a.shape);
+    highlightAnchor(a);
     updateMarkerStates();
     if (isMobile()) setSheet('half', true);
     if (a) mv.flyTo(a.position.x, a.position.y, Math.max(2.4, Math.min(mv.zoomLevel(), 4)));
@@ -568,7 +652,7 @@
         mv.drawRoute(r.points);
         mv.fitPoints(r.points);
         const toAnchor = idx.anchor(to);
-        mv.highlightShapes(toAnchor && toAnchor.shape);
+        highlightAnchor(toAnchor);
         state.selected = to.id;
         updateMarkerStates();
         const mins = r.meters ? Math.max(1, Math.round(r.meters / 70)) : 0;   // เดินเฉลี่ย ~70 ม./นาที
@@ -652,12 +736,12 @@
     let labelsOn = false;
     try { labelsOn = localStorage.getItem(LABELS_KEY) === '1'; } catch (e) {}
     setLabels(labelsOn);
-    $('#labelsToggle').addEventListener('click', () => setLabels(!$('#map').hasAttribute('data-labels'), true));
+    $('#labelsToggle').addEventListener('click', () => setLabels(!mv.vp.hasAttribute('data-labels'), true));
 
     document.addEventListener('keydown', e => {
       const typing = /^(input|textarea|select)$/i.test(e.target.tagName);
       if (e.key === '/' && !typing) { e.preventDefault(); els.q.focus(); els.q.select(); }
-      else if ((e.key === 'l' || e.key === 'L') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) setLabels(!$('#map').hasAttribute('data-labels'), true);
+      else if ((e.key === 'l' || e.key === 'L') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) setLabels(!mv.vp.hasAttribute('data-labels'), true);
       else if (e.key === 'Escape' && !typing && state.view === 'list') { e.preventDefault(); closeList(); }
       else if (e.key === 'Escape' && !typing && state.view !== 'idle') { e.preventDefault(); state.view === 'route' ? action('route-back') : goBack(); }
     });
@@ -666,7 +750,7 @@
   /** ปุ่ม "แสดงชื่ออาคารทั้งหมด" — โชว์ชื่อเฉพาะหมุดประเภทอาคาร (BUILDING_TYPES) ทุกระดับซูม */
   function setLabels(on, remember) {
     const btn = $('#labelsToggle');
-    on ? $('#map').setAttribute('data-labels', 'bldg') : $('#map').removeAttribute('data-labels');
+    [mv2, mv3].forEach(v => { if (v) on ? v.vp.setAttribute('data-labels', 'bldg') : v.vp.removeAttribute('data-labels'); });
     btn.setAttribute('aria-pressed', String(on));
     btn.title = (on ? 'ซ่อนชื่ออาคาร' : 'แสดงชื่ออาคารทั้งหมด') + ' (L)';
     btn.setAttribute('aria-label', on ? 'ซ่อนชื่ออาคาร' : 'แสดงชื่ออาคารทั้งหมด');

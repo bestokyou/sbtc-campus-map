@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="core/map.css?v=1.5.3">
-<link rel="stylesheet" href="campus.css?v=1.5.3">
+<!-- three.js สำหรับโหมด 3 มิติ — โหลดจริงเฉพาะตอนผู้ใช้กดปุ่ม 3D (core/map-view-3d.js) -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="core/map.css?v=1.6.0">
+<link rel="stylesheet" href="campus.css?v=1.6.0">
 </head>
 <body>
 <div class="app" id="app" data-view="idle" data-sheet="peek">
@@ -53,7 +55,10 @@
   <main class="stage">
     <div id="map" class="map" role="application"
          aria-label="แผนผังวิทยาลัย — ลากเพื่อเลื่อน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม (คีย์บอร์ด: ลูกศร, + −, 0)"></div>
+    <div id="map3d" class="map" role="application" hidden
+         aria-label="โมเดล 3 มิติของวิทยาลัย — ลากเพื่อเลื่อน คลิกขวาหรือสองนิ้วเพื่อหมุน ล้อเมาส์เพื่อซูม (คีย์บอร์ด: ลูกศร, + −, 0)"></div>
     <div class="map-controls" role="group" aria-label="ควบคุมแผนผัง">
+      <button type="button" id="view3d" class="view-toggle" hidden aria-pressed="false" title="ดูโมเดล 3 มิติ (หมุน/เอียงได้)" aria-label="ดูโมเดล 3 มิติ (หมุน/เอียงได้)"><span>3D</span></button>
       <button type="button" id="zoomIn" title="ขยาย (+)" aria-label="ขยาย"><i data-icon="plus"></i></button>
       <button type="button" id="zoomOut" title="ย่อ (−)" aria-label="ย่อ"><i data-icon="minus"></i></button>
       <button type="button" id="zoomFit" title="ดูทั้งแผนผัง (0)" aria-label="ดูทั้งแผนผัง"><i data-icon="fit"></i></button>
@@ -78,6 +83,7 @@
 <script src="core/icons.js?v=1.5.3"></script>
 <script src="core/data.js?v=1.5.3"></script>
 <script src="core/map-view.js?v=1.5.3"></script>
-<script src="campus.js?v=1.5.3"></script>
+<script src="core/map-view-3d.js?v=1.6.0"></script>
+<script src="campus.js?v=1.6.0"></script>
 </body>
 </html>
